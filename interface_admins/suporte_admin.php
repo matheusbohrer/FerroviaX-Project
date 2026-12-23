@@ -1,5 +1,6 @@
 <?php
 require_once "../php/buscar.php";
+require_once "../php/exigir_admin.php";
 
 // Consulta para listar os suportes
 $suportes = $conn->query("

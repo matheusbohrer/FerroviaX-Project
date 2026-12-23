@@ -1,5 +1,6 @@
 <?php
 require_once "../php/buscar.php";
+require_once "../php/exigir_admin.php";
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['criar_alerta'])) {
   $titulo = trim($_POST['titulo']);

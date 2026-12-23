@@ -1,5 +1,6 @@
 <?php
 require_once "../php/buscar.php";
+require_once "../php/exigir_admin.php";
 
 $avaliacoes = $conn->query("
     SELECT a.*, u.nome_usuario
@@ -23,7 +24,7 @@ $avaliacoes = $conn->query("
 
   <?php while($a = $avaliacoes->fetch_assoc()): ?>
     <div class="card mb-3 p-3 shadow-sm">
-      <h6><b><?= $a['nome'] ?></b></h6>
+      <h6><b><?= htmlspecialchars($a['nome_usuario']) ?></b></h6>
       <p>⭐ <?= $a['estrelas'] ?> estrelas</p>
       <small class="text-muted"><?= $a['data_avaliacao'] ?></small>
     </div>

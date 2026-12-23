@@ -1,34 +1,35 @@
 <?php
 require_once "../php/buscar.php";
-session_start();
+require_once "../php/exigir_admin.php";
 
 if (isset($_POST['acao']) && $_POST['acao'] == 'criar') {
     $nome = $_POST['nome_maquinista'];
     $destino = $_POST['destino'];
     $horario = $_POST['horario'];
 
-    $conn->query("INSERT INTO trem (nome_maquinista, destino, horario)
-                  VALUES ('$nome', '$destino', '$horario')");
+    $stmt = $conn->prepare("INSERT INTO trem (nome_maquinista, destino, horario) VALUES (?, ?, ?)");
+    $stmt->bind_param("sss", $nome, $destino, $horario);
+    $stmt->execute();
 }
 
 // EDITAR TREM
 if (isset($_POST['acao']) && $_POST['acao'] == 'editar') {
-    $id = $_POST['id_trem'];
+    $id = intval($_POST['id_trem']);
     $nome = $_POST['nome_maquinista'];
     $destino = $_POST['destino'];
     $horario = $_POST['horario'];
 
-    $conn->query("UPDATE trem SET 
-                  nome_maquinista='$nome',
-                  destino='$destino',
-                  horario='$horario'
-                  WHERE id_trem='$id'");
+    $stmt = $conn->prepare("UPDATE trem SET nome_maquinista=?, destino=?, horario=? WHERE id_trem=?");
+    $stmt->bind_param("sssi", $nome, $destino, $horario, $id);
+    $stmt->execute();
 }
 
 // EXCLUIR
 if (isset($_GET['excluir'])) {
-    $id = $_GET['excluir'];
-    $conn->query("DELETE FROM trem WHERE id_trem='$id'");
+    $id = intval($_GET['excluir']);
+    $stmt = $conn->prepare("DELETE FROM trem WHERE id_trem = ?");
+    $stmt->bind_param("i", $id);
+    $stmt->execute();
 }
 
 
@@ -342,12 +343,12 @@ $sensores = $conn->query("SELECT * FROM sensores ORDER BY id_sensor DESC");
 
         <td>
           <input type="text" class="form-control form-control-sm"
-            name="nome_maquinista" value="<?= $t['nome_maquinista'] ?>">
+            name="nome_maquinista" value="<?= htmlspecialchars($t['nome_maquinista']) ?>">
         </td>
 
         <td>
           <input type="text" class="form-control form-control-sm"
-            name="destino" value="<?= $t['destino'] ?>">
+            name="destino" value="<?= htmlspecialchars($t['destino']) ?>">
         </td>
 
         <td>

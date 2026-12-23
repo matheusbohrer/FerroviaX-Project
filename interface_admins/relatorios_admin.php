@@ -1,5 +1,6 @@
 <?php
 require_once "../php/buscar.php";
+require_once "../php/exigir_admin.php";
 ?>
 <!DOCTYPE html>
 <html lang="pt-BR">
