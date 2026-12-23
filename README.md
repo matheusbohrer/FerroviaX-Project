@@ -1,139 +1,99 @@
-FerroviaX – Sistema Inteligente de Mobilidade Ferroviária
+# FerroviaX
 
-🎯 Objetivo do projeto
+A railway management web app. Passengers see service alerts, driver schedules and a map. Administrators manage users, trains, sensors, alerts and support tickets.
 
-Desenvolver um sistema inteligente de mobilidade urbana voltado ao monitoramento de linhas férreas e à comunicação rápida com usuários, fornecendo alertas, notificações, localização de trens e funcionalidades para administração do sistema.
+A student team built it from April to December 2025 at SESI/SENAI in Brazil, for the technical diploma in Systems Development. The interface is in Portuguese. The ESP32 firmware lives in [FerroviaX-IoT](https://github.com/matheusbohrer/FerroviaX-IoT).
 
-📌 Contexto
+**PHP · MySQL · JavaScript · Leaflet · Bootstrap**
 
-O projeto foi criado para atender a desafios de mobilidade urbana, permitindo maior segurança, acessibilidade e eficiência no transporte ferroviário. O sistema conta com interfaces específicas para usuários e administradores, integradas a um back-end responsável por gerenciar alertas, avaliações e dados operacionais.
+![Map page with eleven stations across Brazil and one route](docs/map.jpg)
 
-✨ Funcionalidades principais
+| Admin panel: trains | Passenger: alerts | Passenger: home |
+| --- | --- | --- |
+| <img src="docs/admin-trains.jpg" alt="Admin page to add, edit and delete trains" width="520"> | <img src="docs/alerts-mobile.jpg" alt="Service alerts on a phone" width="200"> | <img src="docs/home-mobile.jpg" alt="Driver schedule and map on a phone" width="200"> |
 
-1. Visualização de alertas em tempo real por linha ferroviária.
-2. Painel do administrador para criação e envio de alertas aos usuários.
-3. Sistema de avaliação do app (com 5 estrelas).
-4. Cadastro e login responsivos.
-5. Tela de saldo inspirada no padrão Uber.
-6. Busca de endereço com atualização dinâmica do mapa.
-7. Interface mobile-first otimizada para diferentes tamanhos de tela.
-8. Gerenciamento de usuários, alertas e avaliações no banco de dados.
+## What works
 
-🛠️ Tecnologias utilizadas
+**For passengers**
+- Create an account and log in, with hashed passwords and separate roles for passengers, admins and drivers
+- Read service alerts by line and type
+- See each driver's line and schedule, and the list of trains
+- Open a map of the stations and search any address on it (Leaflet, OpenStreetMap and the Nominatim API)
+- Send a support ticket, rate the app and change the profile photo
 
-Front-end
-1. HTML5
-2. CSS3 (Mobile First)
-3. JavaScript
+**For administrators**
+- Change user roles
+- Add, edit and delete trains, sensors and alerts
+- Read, edit, close and delete support tickets
+- Read app ratings
 
-Back-end
-1. PHP (versão 7+ ou 8+)
-2. MySQL / MariaDB
+## Database
 
-Infraestrutura
+Eleven MySQL tables. The part that models the railway:
 
-1. XAMPP / Apache
-2. Git + GitHub
-3. MQTT (para comunicação entre placas, caso aplicável)
-4. ESP32 / Arduino IDE (para placas físicas do sistema da SA)
-
-👥 Equipe de desenvolvimento
-
--Matheus Alves Bohrer
--Cauã Matheus Chupel
--Felipe Lucas Bauer dos Reis
-
+```mermaid
+erDiagram
+    rotas ||--o{ rota_estacoes : has
+    estacoes ||--o{ rota_estacoes : "is a stop in"
+    usuario ||--o{ itinerario : drives
+    trem ||--o{ itinerario : runs
+    usuario ||--o{ suporte : opens
+    usuario ||--o{ avaliacoes : writes
+    usuario ||--o{ alertas_recebidos : receives
+    alertas ||--o{ alertas_recebidos : "is delivered as"
+    rota_estacoes {
+        int id_rota FK
+        int id_estacao FK
+        int ordem "order of the stop on the route"
+    }
 ```
-📂 Estrutura do repositório
-/FerroviaX
-│
-├── css/
-│   ├── alertas.css
-│   ├── cartao.css
-│   └── configuracoes.css
-│   ├── diretrizes.css
-│   ├── familia.css
-│   ├── historico.css
-│   ├── manutencao.css
-│   ├── mensagens.css
-│   ├── promocoes.css
-│   ├── rotas.css
-│   ├── saldo.css
-│   ├── telainicial.css
-│   ├── telaopcao.css
-│   ├── usuario.css
 
-├── imagens/
-│   ├── perfil_usuarios/
-│   ├── analize.png
-│   ├── confirmacao.png
-│   ├── FerroviaPreto.png
-│   ├── FerroviaX.png
-│   ├── foto_padrão.png
-│   ├── image.png
-│   ├── local.png
-│   ├── logoBranca.png
-│   ├── manutencao.png
-│   ├── ModeloConnectMySQL.png
-│   ├── perfil.png
-│   ├── rotas2.png
-│   ├── suport.png
-│   ├── trem-branco-cinza.png
-│   ├── trem-preto(branco).png
+`rota_estacoes` keeps the order of the stations, so one station can belong to several routes at different positions.
 
-│
-├── interface_admins/
-│   ├── alertas_admin.php
-│   ├── avaliacoes_admin.php
-│   ├── configuracoes_admin.php
-│   ├── geral_admin.php
-│   ├── relatorios_admin.php
+## Run it
 
-│
-├── interface_usuarios/
-  ├─ alertas.php
-  ├─ configuracoes.php
-  ├─ diretrizes.php
-  ├─ familia.php
-  ├─ geral.php
-  ├─ historico.php
-  ├─ manutencao.php
-  ├─ perfil.php
-  ├─ promocoes.php
-  ├─ saldo.php
-  ├─ sobre.php
-  ├─ suporte.php
-  └─ usuario.php
-│
-├── php/
-  ├─ api_rotas.php
-  ├─ bd.php
-  ├─ buscar.php
-  ├─ salvar_avaliacao.php
-  ├─ telaconfirmacao.php
-  ├─ telainicial.php
-  ├─ telalogin.php
-  ├─ telaopcao.php
-  ├─ telaregistro.php
-│
-├── sql/
-  ├─ ferroviax.sql
-  ├─ popular_banco.sql
-  └─ trem.sql
-│
-├── uploads/
-│  ...
-│
-├── README.md
-└── index.php
+You need PHP 8 with `mysqli`, and MySQL or MariaDB. [XAMPP](https://www.apachefriends.org) has both.
+
+```bash
+git clone https://github.com/matheusbohrer/FerroviaX-Project.git
+cd FerroviaX-Project
+
+mysql -u root < sql/ferroviax.sql
+mysql -u root ferroviax < sql/trem.sql
+mysql -u root < sql/popular_banco.sql   # demo data
+
+php -S localhost:8000
 ```
-📄 Licença
 
-Este projeto está licenciado sob a MIT License.
-Sinta-se livre para usar, modificar e distribuir conforme necessário.
+Open <http://localhost:8000/php/telainicial.php>. The database settings are in `php/bd.php`.
 
-ℹ️ Informações complementares
+| Demo account | Password | Role |
+| --- | --- | --- |
+| `admin@example.com` | `ferroviax` | Admin |
+| `usuario@example.com` | `ferroviax` | Passenger |
 
-1. O projeto utiliza arquitetura responsiva focada em mobile.
-2. O painel do administrador e o painel do usuário possuem permissões distintas.
-3. Parte do sistema foi desenvolvido como projeto acadêmico dentro de uma Situação de Aprendizagem (SA).
+## Team
+
+| | Main work, by git history |
+| --- | --- |
+| [Matheus Bohrer](https://github.com/matheusbohrer), lead developer | Admin panel, the alert, rating and support tables, map page with address search, most of the styling |
+| [Guilherme Martins](https://github.com/GuilhermeFCmartins) | Login, registration, sessions, profile photos, user table, first version of the home page |
+| [Felipe Reis](https://github.com/felipelucasbdosreis) | Support and alert pages, confirmation page |
+| [Cauã Chupel](https://github.com/cauachupel) | About page, parts of the admin home page |
+| [Lucas Gandra](https://github.com/Correia-G) | Early styling |
+
+## Known limits
+
+This is a school project and it is not hardened for the public internet.
+
+- Drivers have a role but no page of their own yet.
+- The balance, promotions, family, maintenance and report screens are designs with sample content. They do not save anything.
+- Forms have no CSRF tokens, and profile photo uploads do not check the file type.
+- The map shows routes, but its buttons to create and edit them do nothing yet.
+- The ESP32 boards and the web app are not connected yet.
+
+In December 2026 an AI coding agent (Claude Code) fixed the setup scripts, put the admin pages behind the admin login, replaced the last raw SQL with prepared statements and connected the map to the database. Those commits are marked in the history.
+
+## License
+
+[MIT](LICENSE)
