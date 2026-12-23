@@ -154,6 +154,7 @@ require_once "../php/buscar.php";
           })
           .then(res => res.text())
           .then(res => {
+            if (res.trim() !== "ok") throw new Error(res);
             alert("Obrigado pela sua avaliação!");
             document.getElementById('avaliacaoPopup').style.display = 'none';
           })
@@ -207,36 +208,6 @@ require_once "../php/buscar.php";
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/js/bootstrap.bundle.min.js"></script>
-  <script>
-    let avaliacaoSelecionada = 0;
-
-    function abrirPopupAvaliacao() {
-      document.getElementById('avaliacaoPopup').style.display = 'flex';
-    }
-
-    function enviarAvaliacao() {
-      if (avaliacaoSelecionada > 0) {
-        alert(`Obrigado pela sua avaliação de ${avaliacaoSelecionada} estrela(s)!`);
-        document.getElementById('avaliacaoPopup').style.display = 'none';
-      } else {
-        alert('Por favor, selecione uma quantidade de estrelas.');
-      }
-    }
-
-    document.querySelectorAll('.estrela').forEach(star => {
-      star.addEventListener('click', function() {
-        avaliacaoSelecionada = parseInt(this.getAttribute('data-valor'));
-        atualizarEstrelas(avaliacaoSelecionada);
-      });
-    });
-
-    function atualizarEstrelas(valor) {
-      document.querySelectorAll('.estrela').forEach(star => {
-        const starValue = parseInt(star.getAttribute('data-valor'));
-        star.style.opacity = starValue <= valor ? '1' : '0.3';
-      });
-    }
-  </script>
 </body>
 
 <style>
