@@ -1,0 +1,3 @@
+# Profile photos uploaded while testing. Only the default picture is kept.
+uploads/*
+!uploads/foto_12_1758981995.png

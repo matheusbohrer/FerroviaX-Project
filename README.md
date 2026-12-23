@@ -6,6 +6,8 @@ A student team built it from April to December 2025 at SESI/SENAI in Brazil, for
 
 **PHP · MySQL · JavaScript · Leaflet · Bootstrap**
 
+[Matheus Bohrer](https://github.com/matheusbohrer) was the lead developer, with 74 of the 134 commits in 2025. Main work: the [admin panel](interface_admins/geral_admin.php), four of the eleven database tables, and the map with address search. [The whole team](#team) is below.
+
 ![Map page with eleven stations across Brazil and one route](docs/map.jpg)
 
 | Admin panel: trains | Passenger: alerts | Passenger: home |
@@ -90,6 +92,7 @@ This is a school project and it is not hardened for the public internet.
 
 - Drivers have a role but no page of their own yet.
 - The balance, promotions, family, maintenance and report screens are designs with sample content. They do not save anything.
+- Some delete buttons in the admin panel are plain links, so they should become forms.
 - Forms have no CSRF tokens, and profile photo uploads do not check the file type.
 - The map shows routes, but its buttons to create and edit them do nothing yet.
 - The ESP32 boards and the web app are not connected yet.
