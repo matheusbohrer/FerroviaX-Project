@@ -50,6 +50,8 @@ erDiagram
 
 `rota_estacoes` keeps the order of the stations, so one station can belong to several routes at different positions.
 
+The three station and route tables (`estacoes`, `rotas`, `rota_estacoes`) and their sample data come from an example our teacher gave us. The team designed the other eight.
+
 ## Run it
 
 You need PHP 8 with `mysqli`, and MySQL or MariaDB. [XAMPP](https://www.apachefriends.org) has both.
