@@ -1,4 +1,5 @@
-CREATE DATABASE ferroviax;
+SET NAMES utf8mb4;
+CREATE DATABASE ferroviax CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE ferroviax;
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
@@ -89,18 +90,11 @@ CREATE TABLE suporte (
     FOREIGN KEY (fk_usuario) REFERENCES usuario(pk_usuario) ON DELETE CASCADE
 );
 
+-- Contas de demonstração. A senha das três é "ferroviax".
 INSERT INTO `usuario` (`pk_usuario`, `nome_usuario`, `email_usuario`, `senha_usuario`, `foto_usuario`, `cargo`, `linha_maquinista`, `horario_maquinista`, `indentificador`) VALUES
-(1, 'teste', 'teste@gmail.com', '$2y$10$nkRfcP12t9TIIM.ku/pMSelaBfocFim2lihYlQt2Hqk5Ikw9W7Ogq', 'uploads/foto_12_1758981995.png', 3, 'Linha Preta', '12:00 - 06:00', 4),
-(2, 'admin', 'admin@gmail.com', '$2y$10$x4fBcwO/YmjMhw.RTvR8ReOotVgrc6tUH6j9vPDu2efjyYCvSQFrS', 'uploads/foto_2_1759494876.png', 2, 'Nenhuma', 'Nenhum', NULL),
-(3, 'maquinista', 'maquinista@gmail.com', '$2y$10$Po4dznrR4gD.hPxGy0boTOd97rZw0L6yTnY/OcfTI.aoV3HawT9/u', 'uploads/foto_3_1759504527.jfif', 3, 'Linha Preta', '13:00 - 17:00', 200),
-(4, 'usuario', 'usuario@gmail.com', '$2y$10$.h4cry5S.s6CdmLwqz9XquTe/gW3yTC3XMYAbSuJs5MJ4q27M8AmC', 'uploads/foto_4_1760092198.jpg', 1, 'Nenhuma', 'Nenhum', NULL),
-(5, 'maquinista1', 'maquinista1@gmail.com', '$2y$10$Ek/Eib0MVU7nMA2gdFLV/OmOiqYJ8ihSPjNq4nTF7AGRWeUo8Loia', 'uploads/foto_12_1758981995.png', 3, 'Linha Amarela', '13:00 - 15:30', 1),
-(6, 'maquinista2', 'maquinista2@gmail.com', '$2y$10$8uzM70ZttYLISaOrCoSpxej2li5cMjuFOTVqf88dLaCZqYo/lWYfe', 'uploads/foto_12_1758981995.png', 3, 'Linha Verde', '12:00 - 21:00', 3),
-(8, 'Matheus', 'matheus@gmail.com', '$2y$10$qEJq5LOIkLihmPif.0ZGAOvFL1HBQxvT.iaECjXv2JdyF/Ob3ymM2', 'uploads/foto_12_1758981995.png', 1, 'Nenhuma', 'Nenhum', NULL),
-(9, 'guilherme', 'guilherme@gmail.com', '$2y$10$p60HeJvx/EBnXOHwOJZ6O.2/jGpvnVUYRlbD6GEcOtLXxIx8mWmve', 'uploads/foto_12_1758981995.png', 1, 'Nenhuma', 'Nenhum', NULL),
-(10, 'teste123', 'teste123@gmail.com', '$2y$10$v/yvUEtgH9PhPmhPfgNSYOjvTfYG/UOanHH6AZ/JjD.3bScGqYJSS', 'uploads/foto_12_1758981995.png', 1, 'Nenhuma', 'Nenhum', NULL),
-(11, 'felipe', 'felipe@gmail.com', '$2y$10$rmDiBvmPsY/FpXEqpohsm.9EgSrB4mYJ2N.3CP.rCu4Ww0wtyqOX.', 'uploads/foto_12_1758981995.png', 1, 'Nenhuma', 'Nenhum', NULL),
-(12, 'gabirl', 'gabriel_santos67@estudante.sesisenai.org.br', '$2y$10$ztfA8DMF0qlVH3H7uByltuogxao6WuULZ3TnhPoPEHNCo2v5ZRUvu', 'uploads/foto_12_1758981995.png', 1, 'Nenhuma', 'Nenhum', NULL);
+(1, 'admin', 'admin@example.com', '$2y$10$04BeDlVdWhI0wj1SXy/Y3eDN8NipY.ODrnM432YIfaIXW/msHptSe', 'uploads/foto_12_1758981995.png', 2, 'Nenhuma', 'Nenhum', NULL),
+(2, 'usuario', 'usuario@example.com', '$2y$10$04BeDlVdWhI0wj1SXy/Y3eDN8NipY.ODrnM432YIfaIXW/msHptSe', 'uploads/foto_12_1758981995.png', 1, 'Nenhuma', 'Nenhum', NULL),
+(3, 'maquinista1', 'maquinista1@example.com', '$2y$10$04BeDlVdWhI0wj1SXy/Y3eDN8NipY.ODrnM432YIfaIXW/msHptSe', 'uploads/foto_12_1758981995.png', 3, 'Linha Azul', '08:00 - 16:00', 1);
 
 ALTER TABLE `itinerario`
   ADD PRIMARY KEY (`id_itinerario`),
