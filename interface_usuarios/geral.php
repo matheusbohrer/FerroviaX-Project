@@ -226,7 +226,7 @@ while ($row = $result->fetch_assoc()) {
     }
 
     function loadStations() {
-      fetch('api.php?action=get_stations')
+      fetch('../php/api_rotas.php?acao=listar_estacoes')
         .then(res => res.json())
         .then(data => {
           stations = data;
@@ -247,7 +247,7 @@ while ($row = $result->fetch_assoc()) {
     }
 
     function loadRoutes() {
-      fetch('api.php?action=get_routes')
+      fetch('../php/api_rotas.php?acao=listar_rotas')
         .then(res => res.json())
         .then(data => {
           routes = data;
